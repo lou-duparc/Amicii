@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amicii – Make friends, share plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4FB;--bg2:#E9E5F6;--card:#fff;--ink:#1B1740;--mute:#6A6685;--line:#E3DFF2;--pri:#5B3FD9;--onpri:#fff;--tint:#ECE8FF;--tintx:#4A32B8;--sun:#FFC93C;--heart:#E8446A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12101F;--bg2:#0A0914;--card:#1C1930;--ink:#F2EFFF;--mute:#A09CC0;--line:#2E2A4A;--pri:#9D88FF;--onpri:#14102B;--tint:#2A2452;--tintx:#C6BBFF;--heart:#FF7A98;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12101F;--bg2:#0A0914;--card:#1C1930;--ink:#F2EFFF;--mute:#A09CC0;--line:#2E2A4A;--pri:#9D88FF;--onpri:#14102B;--tint:#2A2452;--tintx:#C6BBFF;--heart:#FF7A98;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg2);color:var(--ink);display:grid;place-items:center;font-size:15px;line-height:1.4}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#app{width:100%;height:100%;max-width:430px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:520px){#app{height:min(840px,96%);border-radius:38px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(20,10,60,.25)}}
+.screen{flex:1;overflow:auto;padding:22px 20px}
+.screen.chat{display:flex;flex-direction:column;padding:0}
+h1,h2,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:28px;line-height:1.1;font-weight:800}
+h2{font-size:17px;font-weight:800;margin:20px 0 10px}
+p.sub{color:var(--mute);margin-top:6px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top .t{flex:1;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px}
+.ib{width:40px;height:40px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;width:100%;text-align:left;display:block}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:var(--onpri);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--tintx);font-weight:700;display:inline-block}
+.tag.sun{background:var(--sun);color:#3A2B00}
+.btn{width:100%;padding:15px;border-radius:16px;font-weight:700;background:var(--pri);color:var(--onpri);display:flex;justify-content:center;gap:8px;align-items:center}
+.btn.o{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn.dark{background:#111;color:#fff}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding:8px 0 10px}
+.tabs button{flex:1;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);font-weight:700}
+.tabs .on{color:var(--pri)}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;font-family:'Bricolage Grotesque',sans-serif;border:2px solid var(--card)}
+.stack{display:flex}.stack .av{margin-left:-10px}.stack .av:first-child{margin-left:0}
+.cat{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:16px}
+.ico{width:46px;height:46px;border-radius:15px;background:var(--tint);color:var(--tintx);display:grid;place-items:center;flex:none}
+.cat b,.pc b{font-weight:700;display:block}
+.cat small,.pc small{color:var(--mute);font-size:13px}
+.pc{margin-bottom:12px;display:block}
+.match{font-size:12px;font-weight:700;color:var(--heart);display:flex;gap:4px;align-items:center}
+.logo{font-size:54px;font-weight:800;color:var(--pri)}
+.logo i{color:var(--sun);font-style:normal}
+.msgs{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:80%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:var(--card);border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:var(--pri);color:var(--onpri);border-color:var(--pri);border-radius:18px 18px 4px 18px}
+.bub small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.bub .w{font-size:12px;font-weight:700;color:var(--tintx)}
+.inp{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.inp input{border-radius:99px}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mute);margin:14px 0;font-size:13px}.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.info{display:flex;gap:10px;align-items:center;margin:8px 0;color:var(--ink)}
+.stats{display:flex;text-align:center;margin:16px 0}.stats div{flex:1}.stats b{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;display:block}.stats span{color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:9;max-width:90%;text-align:center}
+.banner{background:var(--sun);color:#3A2B00;border-radius:20px;padding:16px;margin-top:8px;font-weight:500}
+.hero{border-radius:22px;overflow:hidden;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',msg:'M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z',user:'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',back:'M15 18l-6-6 6-6',chev:'M9 18l6-6-6-6',heart:'M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z',x:'M18 6L6 18M6 6l12 12',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',pin:'M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4',send:'M22 2L11 13M22 2l-7 20-4-9-9-4z',compass:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z',users:'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',tag:'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',out:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'};
+const I=(n,s=20,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const INT=['Travel','Sports','Music','Cinema','Fashion','Food','Going out','Nature','Reading','Art','Tech','Games'];
+const PPL=[
+{id:1,n:'Camille',a:20,r:'Student · IÉSEG',d:'2 km',t:['Sports','Travel','Food'],k:'room',b:'€350–450/month',h:262,bio:'Looking for a flat with good vibes, close to the city centre! I love travelling, trying new restaurants and meeting people. Can’t wait to meet you!'},
+{id:2,n:'Thomas',a:21,r:'Student · Centrale Lille',d:'4 km',t:['Sports','Cinema','Music'],k:'room',b:'€300–400/month',h:200,bio:'Pretty chill, I enjoy going out and sharing good moments. Always up for a film night or a football game.'},
+{id:3,n:'Inès',a:19,r:'Student · Lille',d:'3 km',t:['Fashion','Going out','Travel'],k:'room',b:'€350–500/month',h:340,bio:'Looking for a cool, dynamic flatshare :) I love thrifting in Wazemmes and weekend trips.'},
+{id:4,n:'Hugo',a:22,r:'Master’s · Université de Lille',d:'1 km',t:['Tech','Games','Music'],k:'friend',h:150,bio:'New in town and into board games and indie music. Let’s grab a coffee and see what’s on!'},
+{id:5,n:'Sofia',a:23,r:'Erasmus student · Lille',d:'5 km',t:['Art','Reading','Cinema'],k:'friend',h:30,bio:'Erasmus from Madrid. I’d love to explore museums and cafés with people who enjoy slow weekends.'},
+{id:6,n:'Malik',a:20,r:'Student · EDHEC',d:'2 km',t:['Sports','Nature','Food'],k:'friend',h:100,bio:'Runner, hiker and amateur cook. Looking for a crew for weekend outdoor plans.'}];
+const ACT=[
+{id:1,t:'Hike & picnic',c:'Outdoors',dt:'Sat, Dec 5',tm:'10:00–16:00',pl:'Forêt de Phalempin (30 min from Lille)',p:'Free',h:140,n:6,d:'A lovely walk with a great view, perfect to make new friends and enjoy a picnic. Bring something to share!'},
+{id:2,t:'Board games night',c:'Social',dt:'Thu, Dec 3',tm:'19:00–22:00',pl:'Café in Vieux-Lille',p:'€3',h:270,n:9,d:'Easy-going evening with card and board games. Beginners welcome, just buy one drink.'},
+{id:3,t:'Wazemmes market & cooking',c:'Food',dt:'Sun, Dec 6',tm:'10:00–14:00',pl:'Marché de Wazemmes',p:'~€5',h:20,n:5,d:'We shop at the market, then cook a big lunch together in a shared flat.'},
+{id:4,t:'Street art walk',c:'Culture',dt:'Sat, Dec 12',tm:'14:00–16:30',pl:'Fives, Lille',p:'Free',h:320,n:7,d:'Discover Lille’s murals with a local who loves photography.'},
+{id:5,t:'Christmas market stroll',c:'Social',dt:'Fri, Dec 11',tm:'18:30–21:00',pl:'Grand’Place, Lille',p:'Free',h:0,n:12,d:'Mulled wine optional, good company guaranteed. We meet in front of the Opera.'},
+{id:6,t:'Day trip to Bruges',c:'Travel',dt:'Sat, Dec 19',tm:'08:00–20:00',pl:'Bruges, Belgium',p:'~€30',h:210,n:8,d:'Shared transport and a relaxed day exploring canals and chocolate shops.'}];
+const CATS=['All','Free','Outdoors','Social','Food','Culture','Travel'];
+const st={stack:[['welcome',{}]],int:new Set(['Sports','Travel','Food']),life:'A bit of both',name:'Lou',joined:new Set([1]),liked:new Set(),
+chats:{g:[{w:'Camille',t:'Hello everyone! Are you free this weekend? We could visit a flat together 😊',m:'18:12'},{w:'Thomas',t:'Yes, with pleasure! I’m free Saturday and Sunday :)',m:'18:20'},{w:'Inès',t:'Great! So shall we do it?',m:'18:22'},{w:'me',t:'Good idea! I suggest we meet Saturday at 2 pm at the station.',m:'18:30'}],1:[{w:'Camille',t:'Hi! I saw we both like travelling ✈️',m:'09:41'}]}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const av=(p,s=48)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${s*.4}px;background:hsl(${p.h} 55% 45%)">${p.n[0]}</div>`;
+const match=p=>Math.min(98,58+p.t.filter(x=>st.int.has(x)).length*12+p.id*2);
+const cur=()=>st.stack[st.stack.length-1];
+const go=(n,p={})=>{st.stack.push([n,p]);render()};
+const back=()=>{if(st.stack.length>1)st.stack.pop();render()};
+const tab=n=>{st.stack=[[n,{}]];render()};
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+const hd=(t,x='')=>`<div class="top"><button class="ib" onclick="back()" aria-label="Back">${I('back')}</button><div class="t">${t}</div>${x}</div>`;
+const chips=(list,on,fn)=>`<div class="chips">${list.map(x=>`<button class="chip ${on(x)?'on':''}" onclick="${fn}('${x}')">${x}</button>`).join('')}</div>`;
+const art=h=>`<svg viewBox="0 0 400 170" width="100%" style="display:block" role="img" aria-label="Illustration"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 80% 82%)"/><stop offset="1" stop-color="hsl(${h+40} 80% 94%)"/></linearGradient></defs><rect width="400" height="170" fill="url(#g)"/><circle cx="310" cy="50" r="24" fill="#FFC93C"/><path d="M0 120 L90 60 L170 115 L250 50 L340 118 L400 90 V170 H0z" fill="hsl(${h} 40% 62%)"/><path d="M0 145 Q100 105 200 140 T400 130 V170 H0z" fill="hsl(${h} 45% 40%)"/></svg>`;
+const person=p=>`<button class="card pc" onclick="go('person',{id:${p.id}})"><div class="row">${av(p,56)}<div class="grow"><b>${p.n}, ${p.a}</b><small>${p.r}</small></div><span class="match">${I('heart',14,'currentColor')}${match(p)}%</span></div><div class="chips" style="margin:10px 0 8px">${p.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div><small>${p.bio.slice(0,70)}…</small></button>`;
+const actCard=a=>`<button class="card pc" style="padding:0;overflow:hidden" onclick="go('activity',{id:${a.id}})">${art(a.h)}<div style="padding:12px 14px"><div class="row"><b class="grow">${a.t}</b><span class="tag ${a.p=='Free'?'sun':''}">${a.p}</span></div><small>${a.dt} · ${a.tm.split('–')[0]} · ${a.n} going</small></div></button>`;
+function tabbar(n){const m={home:'home',people:'home',activities:'home',person:'home',activity:'home',inbox:'inbox',me:'me'}[n];const b=(k,i,l)=>`<button class="${m==k?'on':''}" onclick="tab('${k}')">${I(i,22)}${l}</button>`;return `<nav class="tabs">${b('home','home','Home')}${b('inbox','msg','Messages')}${b('me','user','Profile')}</nav>`}
+const S={
+welcome:()=>({h:`<div style="min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px"><div class="stack" style="justify-content:center;margin-bottom:10px">${PPL.slice(0,5).map(p=>av(p,56)).join('')}</div><div class="logo">amicii<i>.</i></div><p style="font-size:18px;font-weight:700">Real friends. Real plans. Small budgets.</p><p class="sub" style="margin:0 10px 14px">Meet people who share your interests, join cheap activities and find flatmates in Lille.</p><button class="btn dark" onclick="go('onboard')"> Continue with Apple</button><button class="btn o" onclick="go('onboard')"><b style="color:#4285F4">G</b> Continue with Google</button><div class="sep">or</div><button class="btn" onclick="go('onboard')">Create an account</button><p class="sub">Already have an account? <button style="text-decoration:underline;font-weight:700;color:var(--pri)" onclick="tab('home')">Log in</button></p></div>`}),
+onboard:p=>({h:`${hd('Your profile')}<h1>Let’s get to know you!</h1><p class="sub">Your tastes help us suggest the right people.</p><h2>First name</h2><input value="${esc(st.name)}" oninput="st.name=this.value" aria-label="First name"><h2>Your interests</h2>${chips(INT,x=>st.int.has(x),'ti')}<h2>Your lifestyle</h2>${chips(['Night owl','Early bird','A bit of both'],x=>st.life==x,'tl')}<div style="height:22px"></div><button class="btn" onclick="${p.edit?'back();toast(\'Profile saved\')':'tab(\'home\')'}">${p.edit?'Save':'Next'}</button>`}),
+home:()=>{const c=(i,t,s,f)=>`<button class="card cat" onclick="${f}"><div class="ico">${I(i,24)}</div><div class="grow"><b>${t}</b><small>${s}</small></div>${I('chev',18)}</button>`;return{t:1,h:`<div class="row" style="margin-bottom:20px"><div class="grow"><h1>Hello ${esc(st.name||'there')}!</h1><p class="sub">What are you looking for today?</p></div><button onclick="tab('me')" aria-label="Profile">${av({n:st.name||'L',h:262},48)}</button></div>${c('home','Find a flatmate','A flatshare, a flat, a housing search',"go('people',{m:'room'})")}${c('cal','Share an activity','Sports, food, culture, hikes…',"go('activities',{f:'All'})")}${c('users','Go out','Evenings, bars, festivals, concerts',"go('activities',{f:'Social'})")}${c('compass','Travel together','Road trips, weekends, short stays',"go('activities',{f:'Travel'})")}${c('heart','Make new friends','Chat, meet people, widen your circle',"go('people',{m:'all'})")}<div class="banner">💛 Amicii is built to fight loneliness. Every plan here is free or under €30.</div>`}},
+people:p=>{const l=PPL.filter(x=>p.m=='all'||x.k=='room');return{t:1,h:`${hd(p.m=='all'?'Meet new friends':'Find a flatmate')}<p class="sub" style="margin:-6px 0 14px">${l.length} people near Lille, sorted by compatibility</p>${l.sort((a,b)=>match(b)-match(a)).map(person).join('')}`}},
+person:p=>{const x=PPL.find(q=>q.id==p.id),l=st.liked.has(x.id);return{h:`${hd('Profile')}<div style="text-align:center">${av(x,120)}<h1 style="margin-top:14px">${x.n}, ${x.a}</h1><p class="sub">${x.r}</p><div class="match" style="justify-content:center;margin-top:8px">${I('heart',14,'currentColor')}${match(x)}% compatible</div></div><div class="info" style="margin-top:18px">${I('pin',18)}Lille, ${x.d} away</div>${x.b?`<div class="info">${I('tag',18)}Budget ${x.b}</div>`:''}<div class="chips" style="margin:10px 0">${x.t.map(y=>`<span class="tag">${y}</span>`).join('')}</div><p>${x.bio}</p><div class="row" style="margin-top:24px"><button class="ib" style="width:56px;height:56px;border-radius:18px" onclick="back()" aria-label="Pass">${I('x',24)}</button><button class="btn o" style="flex:1" onclick="go('chat',{id:${x.id}})">${I('msg',18)}Message</button><button class="ib" style="width:56px;height:56px;border-radius:18px;background:var(--heart);color:#fff;border:0" onclick="lk(${x.id})" aria-label="Like">${I('heart',24,l?'currentColor':'none')}</button></div>`}},
+activities:p=>{const l=ACT.filter(a=>p.f=='All'||a.c==p.f||(p.f=='Free'&&a.p=='Free'));return{t:1,h:`${hd('Activities')}<div class="chips" style="margin-bottom:16px">${CATS.map(c=>`<button class="chip ${c==p.f?'on':''}" onclick="st.stack[st.stack.length-1][1].f='${c}';render()">${c}</button>`).join('')}</div>${l.map(actCard).join('')||'<p class="sub">Nothing planned yet. Check back soon!</p>'}`}},
+activity:p=>{const a=ACT.find(q=>q.id==p.id),j=st.joined.has(a.id);return{h:`<div class="hero">${art(a.h)}</div>${hd('')}<h1 style="margin-top:-8px">${a.t}</h1><div class="info" style="margin-top:12px">${I('cal',18)}${a.dt}</div><div class="info">${I('clock',18)}${a.tm}</div><div class="info">${I('pin',18)}${a.pl}</div><div class="info">${I('tag',18)}${a.p=='Free'?'Free':'Around '+a.p}</div><p style="margin:12px 0">${a.d}</p><div class="row" style="margin-bottom:20px"><div class="stack">${PPL.slice(0,4).map(x=>av(x,36)).join('')}</div><small style="color:var(--mute)">${a.n+(j?1:0)} people going</small></div><button class="btn" onclick="jn(${a.id})">${j?'You’re in ✓':'Join'}</button><div style="height:10px"></div><button class="btn o" onclick="go('chat',{id:'a${a.id}'})">Ask a question</button>`}},
+inbox:()=>{const names=k=>k=='g'?'Flatshare Lille':PPL.find(x=>x.id==k)?.n,row=k=>{const m=st.chats[k],l=m[m.length-1],g=k=='g';return`<button class="card pc row" onclick="go('chat',{id:'${k}'})">${g?`<div class="av" style="width:48px;height:48px;background:var(--pri)">${I('users',22)}</div>`:av(PPL.find(x=>x.id==k),48)}<div class="grow"><b>${names(k)}</b><small>${esc(l.t.slice(0,38))}</small></div><small>${l.m}</small></button>`};return{t:1,h:`<h1 style="margin-bottom:16px">Messages</h1>${Object.keys(st.chats).filter(k=>st.chats[k].length).map(row).join('')}`}},
+chat:p=>{const k=p.id,g=k=='g',nm=g?'Flatshare Lille':String(k)[0]=='a'?'Host · '+ACT.find(x=>x.id==k.slice(1)).t:PPL.find(x=>x.id==k).n,m=st.chats[k]=st.chats[k]||[];return{c:'chat',h:`<div style="padding:18px 20px 8px">${hd(nm+(g?'<br><small style="font-weight:400;color:var(--mute);font-size:12px">4 members</small>':''))}</div><div class="msgs" id="ms">${m.map(x=>`<div class="bub ${x.w=='me'?'me':''}">${g&&x.w!='me'?`<div class="w">${x.w}</div>`:''}${esc(x.t)}<small>${x.m}</small></div>`).join('')||'<p class="sub" style="text-align:center">Say hi 👋</p>'}</div><div class="inp"><input id="mi" placeholder="Write a message…" aria-label="Message" onkeydown="if(event.key==='Enter')send()"><button class="ib" style="background:var(--pri);color:var(--onpri);border:0;border-radius:50%" onclick="send()" aria-label="Send">${I('send',18)}</button></div>`}},
+me:()=>({t:1,h:`<div class="row" style="margin-bottom:6px">${av({n:st.name||'L',h:262},80)}<div><h1 style="font-size:24px">${esc(st.name||'You')}</h1><p class="sub" style="margin:0">20 · IÉSEG · Lille</p></div></div><div class="chips" style="margin:12px 0">${[...st.int].map(x=>`<span class="tag">${x}</span>`).join('')}</div><p>Always up for a new adventure!</p><div class="card stats"><div><b>5</b><span>friends</span></div><div><b>${st.joined.size}</b><span>activities</span></div><div><b>2</b><span>flatmates</span></div></div>${[['heart','My interests',"go('onboard',{edit:1})"],['cal','My activities',"go('activities',{f:'All'})"],['msg','My messages',"tab('inbox')"],['out','Log out',"tab('welcome')"]].map(([i,t,f])=>`<button class="card cat" style="margin-bottom:8px" onclick="${f}"><div class="ico" style="width:38px;height:38px">${I(i,18)}</div><b class="grow">${t}</b>${I('chev',18)}</button>`).join('')}`})};
+function ti(x){st.int.has(x)?st.int.delete(x):st.int.add(x);keep()}
+function tl(x){st.life=x;keep()}
+function keep(){const s=document.getElementById('sc').scrollTop;render();document.getElementById('sc').scrollTop=s}
+function lk(id){const n=PPL.find(x=>x.id==id).n;if(st.liked.has(id)){st.liked.delete(id)}else{st.liked.add(id);toast('Request sent to '+n+' 💜')}keep()}
+function jn(id){st.joined.has(id)?(st.joined.delete(id),toast('You left this activity')):(st.joined.add(id),toast('You’re in! See you there 🎉'));keep()}
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function send(){const i=document.getElementById('mi'),v=i.value.trim();if(!v)return;const k=cur()[1].id;st.chats[k].push({w:'me',t:v,m:now()});render();document.getElementById('mi').focus();
+setTimeout(()=>{const g=k=='g',w=g?['Camille','Thomas','Inès'][Math.floor(Math.random()*3)]:'them',r=['Sounds great! 😊','Perfect, let’s do it!','Good idea, I’m in.','Thanks for your message, I’ll reply soon!'][Math.floor(Math.random()*4)];st.chats[k].push({w,t:r,m:now()});if(cur()[1].id==k&&cur()[0]=='chat')render()},1300)}
+function render(){const[n,p]=cur(),r=S[n](p),a=document.getElementById('app');a.innerHTML=`<div class="screen ${r.c||''}" id="sc">${r.h}</div>${r.t?tabbar(n):''}`;if(n=='chat'){const m=document.getElementById('ms');m.scrollTop=m.scrollHeight}else document.getElementById('sc').scrollTop=0}
+render();
+</script>
+</body>
+</html>
